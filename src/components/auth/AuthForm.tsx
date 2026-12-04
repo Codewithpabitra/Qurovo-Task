@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRightToLine, LoaderCircle } from "lucide-react";
+import { ArrowRightToLine, LoaderCircle, LockKeyhole } from "lucide-react";
 
 import type { AuthMode } from "./types";
 
@@ -144,7 +144,8 @@ export default function AuthForm() {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-800">
+            <span className="text-sm font-medium text-slate-800 flex justify-center items-center gap-2">
+              <LockKeyhole size={15} />
               Password
             </span>
 
