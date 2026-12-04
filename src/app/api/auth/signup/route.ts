@@ -6,8 +6,6 @@ import { randomUUID } from "node:crypto";
 import { getUsers, saveUsers } from "@/lib/users";
 import type { User } from "@/types/user";
 
-export const runtime = "nodejs";
-
 const signupSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
   email: z.string().trim().email("Please enter a valid email address."),

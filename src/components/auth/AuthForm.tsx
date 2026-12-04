@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRightToLine } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRightToLine, LoaderCircle } from "lucide-react";
 
 import type { AuthMode } from "./types";
 
@@ -13,6 +13,8 @@ import PasswordInput from "./components/PasswordInput";
 import AuthFooter from "./components/AuthFooter";
 
 export default function AuthForm() {
+  const router = useRouter();
+
   const [mode, setMode] = useState<AuthMode>("login");
 
   const [name, setName] = useState("");
@@ -21,26 +23,31 @@ export default function AuthForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const isLogin = mode === "login";
 
   function handleModeChange(nextMode: AuthMode) {
     setMode(nextMode);
     setError("");
+    setSuccessMessage("");
     setPassword("");
     setConfirmPassword("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     setError("");
+    setSuccessMessage("");
 
     if (!email.trim() || !password) {
       setError("Please fill in all required fields.");
       return;
     }
 
-    if (mode === "signup") {
+    if (!isLogin) {
       if (!name.trim()) {
         setError("Please enter your full name.");
         return;
@@ -57,7 +64,47 @@ export default function AuthForm() {
       }
     }
 
-    // API integration will be implemented next.
+    setIsLoading(true);
+
+    try {
+      const endpoint = isLogin
+        ? "/api/auth/login"
+        : "/api/auth/signup";
+
+      const payload = isLogin
+        ? { email: email.trim(), password }
+        : { name: name.trim(), email: email.trim(), password };
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || "Something went wrong. Please try again.");
+        return;
+      }
+
+      if (!isLogin) {
+        setSuccessMessage("Account created successfully! Please log in.");
+        setMode("login");
+        setPassword("");
+        setConfirmPassword("");
+        return;
+      }
+
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setError("Unable to connect to the server. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -67,10 +114,7 @@ export default function AuthForm() {
         description="Sign in to your account or create a new one."
       />
 
-      <AuthTabs
-        mode={mode}
-        onChange={handleModeChange}
-      />
+      <AuthTabs mode={mode} onChange={handleModeChange} />
 
       <form
         onSubmit={handleSubmit}
@@ -149,19 +193,35 @@ export default function AuthForm() {
           </p>
         )}
 
+        {successMessage && (
+          <p
+            role="status"
+            className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700"
+          >
+            {successMessage}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-violet-700 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-violet-500/20 transition hover:from-violet-800 hover:to-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 cursor-pointer"
+          disabled={isLoading}
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-violet-700 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-violet-500/20 transition hover:from-violet-800 hover:to-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <ArrowRightToLine size={16} />
-          {isLogin ? "Login" : "Create Account"}
+          {isLoading ? (
+            <>
+              <LoaderCircle size={16} className="animate-spin" />
+              Please wait...
+            </>
+          ) : (
+            <>
+              <ArrowRightToLine size={16} />
+              {isLogin ? "Login" : "Create Account"}
+            </>
+          )}
         </button>
       </form>
 
-      <AuthFooter
-        mode={mode}
-        onChange={handleModeChange}
-      />
+      <AuthFooter mode={mode} onChange={handleModeChange} />
     </div>
   );
 }

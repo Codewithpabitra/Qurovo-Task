@@ -5,8 +5,6 @@ import { z } from "zod";
 import { getUsers } from "@/lib/users";
 import { createSession } from "@/lib/session";
 
-export const runtime = "nodejs";
-
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   password: z.string().min(1, "Password is required."),
