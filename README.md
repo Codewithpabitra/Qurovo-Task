@@ -7,7 +7,9 @@ A secure, full-stack authentication application built with Next.js, TypeScript, 
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Status-Development-orange" alt="Development status" />
+  <a href="https://qurovo-auth.onrender.com">
+    <img src="https://img.shields.io/badge/Live-Demo-brightgreen?logo=render&logoColor=white" alt="Live Demo" />
+  </a>
 </p>
 
 ---
@@ -26,6 +28,7 @@ A secure, full-stack authentication application built with Next.js, TypeScript, 
 - [Authentication Flow](#authentication-flow)
 - [API Reference](#api-reference)
 - [Data Persistence](#data-persistence)
+- [Deployment](#deployment)
 - [Security](#security)
 - [Validation and Testing](#validation-and-testing)
 - [Production Considerations](#production-considerations)
@@ -458,6 +461,26 @@ Each user record contains:
 **Important:** JSON file storage is intended for this project's assignment requirements and local execution. Production deployments require a persistent filesystem. Ephemeral serverless filesystems, multiple application instances, and concurrent writes can cause data loss or consistency problems. A production multi-instance system should use a managed database or another suitable persistent storage service.
 
 ---
+
+## Deployment
+
+### Live Deployment
+
+Qurovo has been independently deployed on Render.
+
+**Live Application:** [https://qurovo-auth.onrender.com](https://qurovo-auth.onrender.com)
+
+### Important: Data Persistence and Hosting Limitations
+
+The application uses JSON-based file storage (`data/users.json`) as required by the project implementation.
+
+- **Local Environment:** User records persist across application restarts because they are stored in a local JSON file. The data remains available as long as the file is preserved.
+- **Render Free Deployment:** The application is deployed and accessible, but Render's free instance uses an ephemeral filesystem. Consequently, user records stored in the JSON file are not guaranteed to survive service restarts, redeployments, or instance replacement.
+- **Persistent Cloud Storage:** To retain user records in the deployed application, a paid Render Persistent Disk can be configured. The application's storage path must also be updated to use the disk's mount directory.
+
+**Note:** The current deployment demonstrates the application's functionality. Persistent cloud storage has not been configured, so the live deployment should be treated as a demonstration rather than permanent user-data storage.
+
+The local JSON-based implementation remains functional and preserves registered user records across local application restarts.
 
 ## Security
 
