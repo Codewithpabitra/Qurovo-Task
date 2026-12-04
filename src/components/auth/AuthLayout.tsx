@@ -15,13 +15,13 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: `
-                linear-gradient(
-                  90deg,
-                  rgba(8, 25, 54, 0.92),
-                  rgba(8, 25, 54, 0.35)
-                ),
-                url('/images/healthcare-hero.jpg')
-              `,
+                    linear-gradient(
+                    90deg,
+                    rgba(8, 25, 54, 0.35),
+                    rgba(8, 25, 54, 0.05)
+                    ),
+                    url('/images/healthcare-hero.png')
+                `,
             }}
           />
 
