@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/current-user";
+import LogoutButton from "@/components/dashboard/LogoutButton";
 
 async function DashboardContent() {
   const user = await getCurrentUser();
@@ -23,10 +24,10 @@ async function DashboardContent() {
 
         <div className="mt-6 rounded-lg bg-slate-50 p-4">
           <p className="text-sm text-slate-500">Email address</p>
-          <p className="mt-1 font-medium text-slate-900">
-            {user.email}
-          </p>
+          <p className="mt-1 font-medium text-slate-900">{user.email}</p>
         </div>
+
+        <LogoutButton />
       </section>
     </main>
   );
